@@ -39,6 +39,13 @@ _If no export color type or data type is defined, defaults are 'rgba' and 'objec
 `getClosestColorName(255, 0, 0) // returns object >> { name: 'Black', hex: '000000' } `<br>
 `getClosestColorName(0, 0, 0, false) // returns >>> 'red'` <br>
 
+<br><br>
+### Conversion to Non-Alpha Color
+This function is a neat trick where the background color is used to estimate the effects of its own color are on the alpha transparent color, returning an rgb object that reflects the perceived color. This function automatically adapts to situations where alpha channel is provided in percent instead of decimal. Alpha values between 0-1 are assumed to be decimal by default.
+#### Sample Case
+(Note: only works for rgba/rgb object pairs!)<br>
+`calculateNonAlphaColor({r:255,g:0,b:0,a:50}, {r:255,g:255,b:255}) // returns >>> {r: 255, g: 128, b: 128}`
+
 
 <br><br>
 ## Enjoy!
